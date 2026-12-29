@@ -1,5 +1,5 @@
-/* K261230-56d8 왼쪽 아래 플로팅 묶음(대표님 12/30 07:47) · K261230-6ad3(12/30 08:32) ↑ 맨 위로 뺌: 아래부터 카톡 상담(말풍선 왼쪽) · 아레땀 로고. 입체(층 그림자·위 하이라이트)·떠 있는 움직임·누르면 눌림 */
-.fab{position:fixed;left:var(--pad);bottom:24px;z-index:95;display:flex;flex-direction:column;align-items:flex-start;gap:12px;perspective:600px;pointer-events:none}
+/* K261230-5039 대표님 12/30 08:50 "플로팅버튼 우측으로 옮기자" → 오른쪽 아래 · K261230-56d8 플로팅 묶음(대표님 12/30 07:47) · K261230-6ad3(12/30 08:32) ↑ 맨 위로 뺌: 아래부터 카톡 상담(말풍선 왼쪽) · 아레땀 로고. 입체(층 그림자·위 하이라이트)·떠 있는 움직임·누르면 눌림 */
+.fab{position:fixed;right:var(--pad);bottom:24px;z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:12px;perspective:600px;pointer-events:none}
 .fab>*{pointer-events:auto}
 .fab-i{position:relative;display:flex;align-items:center;justify-content:center;text-decoration:none;transform-style:preserve-3d;
   transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,opacity .35s ease;
@@ -29,7 +29,9 @@
 .fab.is-in .fab-kakao{animation-delay:.08s,.78s}.fab.is-in .fab-logo{animation-delay:.16s,.86s}
 @keyframes fabIn{0%{opacity:0;translate:0 24px;rotate:x -60deg}100%{opacity:1;translate:0 0;rotate:x 0deg}}
 html.m-menu-open .fab{display:none}
-@media (max-width:767px){.fab{bottom:16px;gap:10px}.fab-logo,.fab-kakao{height:40px}.fab-logo{padding:0 14px}.fab-logo img{height:17px}.fab-kakao .ic{width:28px;height:28px}}
+/* 오른쪽으로 옮긴 뒤(K261230-5039): 오른쪽 끝에 붙는 'Back to top'(화면 아래 sticky)과 겹치지 않게 위로 띄움 */
+.fab{bottom:56px}
+@media (max-width:767px){.fab{bottom:44px;gap:10px}.fab-logo,.fab-kakao{height:40px}.fab-logo{padding:0 14px}.fab-logo img{height:17px}.fab-kakao .ic{width:28px;height:28px}}
 @media (hover:none){.fab-i:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.fab-i,.fab.is-in .fab-i{animation:none!important}.fab-i{transition:opacity .2s}}
 
