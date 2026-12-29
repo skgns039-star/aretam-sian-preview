@@ -41,23 +41,45 @@
         a.forEach(function (el) { grid.appendChild(el); });
       });
     }
-    // 3-1) 색 칩: 누르면 같은 카드 사진이 그 색 사진으로(0.15초 흐려졌다 바뀜, 동작 줄이기면 바로)
+    // 3-1) 색 칩(고객 12/30): PC(마우스 있음)는 칩에 올리면 사진이 그 색으로 바뀌고 떼면 고른 색으로 돌아감, 누르면 그 색으로 고정 · 휴대폰은 눌러서 바뀜.
+    //      사진이 바뀔 때만 0.15초 흐려졌다 바뀜(동작 줄이기면 바로). 카드(.item) 또는 data-target(상세)의 사진을 바꾼다
+    var HOVER = matchMedia('(hover: hover) and (pointer: fine)');
     [].slice.call(d.querySelectorAll('[data-chips]')).forEach(function (box) {
-      var item = box.closest('.item'), main = item && item.querySelector('.thumb > img'), lab = box.querySelector('.chiplabel');
-      [].slice.call(box.querySelectorAll('.chip')).forEach(function (c) {
-        c.addEventListener('click', function () {
-          if (!main || c.classList.contains('on')) return;
-          box.querySelectorAll('.chip').forEach(function (o) { o.classList.toggle('on', o === c); });
-          if (lab) lab.textContent = c.getAttribute('aria-label');
-          item.classList.toggle('alt-on', !c.previousElementSibling || c !== box.querySelector('.chip') ? true : false);
-          if (c === box.querySelector('.chip')) item.classList.remove('alt-on');
-          var src = c.getAttribute('data-src');
-          if (RM.matches) { main.src = src; return; }
-          main.style.transition = 'opacity .15s linear'; main.style.opacity = '0';
-          setTimeout(function () { main.src = src; main.onload = function () { main.style.opacity = '1'; }; }, 150);
-        });
+      var item = box.closest('.item'), gal = box.getAttribute('data-gal') && d.querySelector(box.getAttribute('data-gal'));
+      var main = gal || (item && item.querySelector('.thumb > img')), lab = box.querySelector('.chiplabel');
+      if (!main) return;
+      var chips = [].slice.call(box.querySelectorAll('.chip')), sel = box.querySelector('.chip.on') || chips[0];
+      var show = gal ? function (c) {  // 상세: 고른 색 사진을 갤러리 맨 위로(0.15초 흐려졌다 나타남)
+        var k = c.getAttribute('data-color'), sl = [].slice.call(gal.children), first = sl.filter(function (e) { return e.getAttribute('data-color') === k; });
+        if (lab) lab.textContent = c.getAttribute('aria-label');
+        if (sl[0] === first[0]) return;
+        var put = function () { first.slice().reverse().forEach(function (e) { gal.insertBefore(e, gal.firstChild); }); gal.style.opacity = '1'; };
+        if (RM.matches) { put(); return; }
+        gal.style.transition = 'opacity .15s linear'; gal.style.opacity = '0'; setTimeout(put, 150);
+      } : function (c) {
+        var src = c.getAttribute('data-src'), name = c.getAttribute('aria-label');
+        if (main.getAttribute('src') === src) { if (lab) lab.textContent = name; return; }
+        var els = [main].concat(lab ? [lab] : []), t = RM.matches ? 100 : 150;
+        els.forEach(function (e) { e.style.transition = 'opacity ' + t / 1000 + 's linear'; e.style.opacity = '0'; });
+        setTimeout(function () {
+          if (lab) lab.textContent = name; if (item) item.classList.toggle('alt-on', c !== chips[0]);
+          var on = function () { els.forEach(function (e) { e.style.opacity = '1'; }); };
+          main.onload = on; main.src = src; if (main.complete) on();
+        }, t);
+      };
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () { sel = c; chips.forEach(function (o) { o.classList.toggle('on', o === c); }); show(c); });
+        c.addEventListener('mouseenter', function () { if (HOVER.matches) show(c); });
       });
+      box.addEventListener('mouseleave', function () { if (HOVER.matches) show(sel); });
     });
+    // 3-2) 상세 안내 탭(고객 12/30 2번 ③ 소재·사이즈·배송): 누르면 바로 바뀜(움직임 없음)
+    [].slice.call(d.querySelectorAll('[data-tabs]')).forEach(function (t) {
+      var hs = [].slice.call(t.querySelectorAll('.tb-h button')), ps = [].slice.call(t.querySelectorAll('.tb-p'));
+      hs.forEach(function (h, n) { h.addEventListener('click', function () { hs.forEach(function (o, k) { o.classList.toggle('on', k === n); o.setAttribute('aria-selected', k === n); ps[k].classList.toggle('on', k === n); }); }); });
+    });
+    // 3-3) 맨 위로: 부드럽게 굴러가지 않고 바로(고객 12/30 5번 — 사진 전환 말고는 움직임 끔). motion.js 의 smooth 처리보다 먼저 잡음
+    d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-m-totop] a'); if (!a) return; e.preventDefault(); e.stopPropagation(); scrollTo(0, 0); }, true);
     // 4) drawer ↔ Lenis
     new MutationObserver(function () {
       var L = window.Motion && Motion.lenis; if (!L) return;
