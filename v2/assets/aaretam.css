@@ -218,3 +218,26 @@ body.mopen .mn{transform:none}body.mopen .mn-dim{opacity:1;visibility:visible;tr
 @media (max-width:767px){.look2 .la{display:none}.look2 .lb{display:block}}
 .card.soon .nm{margin-top:50px}
 @media (max-width:767px){.card.soon .nm{margin-top:50px}}
+
+/* 21:55 메뉴 서랍: 뉴넌·포우타 DOM 실측(오른쪽에서, 왼쪽 62px 남김, 줄 60px, 큰 글자 36px/200, 하위 32px/200 줄 34px, 안쪽 11px, 검은 1px 선, 뒤 흐림) */
+.mn{left:auto;right:0;width:400px;max-width:calc(100vw - 62px);transform:translateX(100%);border-left:1px solid var(--tx);font-family:"Helvetica Neue","Pretendard","Apple SD Gothic Neo",sans-serif}
+.mn-dim{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mn .row{height:60px;padding:0 11px;font-size:36px;font-weight:200;letter-spacing:-.01em;border-top:0;border-bottom:1px solid var(--tx)}
+.mn .row .pm{width:34px;height:34px}
+.mn .row .c0{width:38px;height:38px;font-size:22px;font-weight:200}
+.mn .sub,.mn .grp.open .sub{padding-left:11px;padding-right:11px}
+.mn .grp.open .sub{max-height:420px;padding-top:16px;padding-bottom:40px;border-bottom:1px solid var(--tx)}
+.mn .sub a{font-size:32px;line-height:34px;font-weight:200;padding:0}
+.hd .mbtn{position:relative;z-index:42}
+body.mopen .hd{z-index:42;background:none;border-color:transparent}
+body.mopen .hd .logo,body.mopen .hd .r{visibility:hidden}
+body.mopen .hd .mbtn{color:var(--tx);text-shadow:none}
+@media (max-width:767px){.mn{width:calc(100vw - 62px)}.mn .row,.mn .sub,.mn .grp.open .sub{padding-left:11px;padding-right:11px}}
+@media (prefers-reduced-motion:reduce){.mn{transform:none}}
+/* 색상 칩: 사진 준비 중인 색 */
+.chip.soon i{border-style:dashed;opacity:.55}
+/* 화이트 바탕 비교안 */
+body.white{--bg:#FFFFFF;--line:#E6E6E6;--tx:#222222;--sub:#8a8a8a}
+.chip.soon i{background:transparent!important;border:1px dashed var(--tx);opacity:.7}
+.mn .row,.mn .sub a,.mn .row .c0{font-weight:300}
+body.mopen .hd .mbtn{background:var(--bg);padding:0 8px;min-height:32px;margin-left:-4px;font-weight:500}
