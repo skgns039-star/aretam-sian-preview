@@ -87,3 +87,35 @@
     }).observe(html, { attributes: true, attributeFilter: ['class'] });
   });
 })();
+
+/* K261230-ebba: 홈 한 쪽씩 세로 넘김(pouta·newnan 실측 transform 0.5s ease-in-out) + 오른쪽 점 + 마지막 쪽 바닥글 */
+(function () {
+  var d = document, html = d.documentElement;
+  d.addEventListener('DOMContentLoaded', function () {
+    var fp = d.querySelector('[data-fp]'); if (!fp) return;
+    var secs = [].slice.call(fp.querySelectorAll('[data-fp-sec]')), dots = [].slice.call(d.querySelectorAll('.fp-dot'));
+    var foot = d.querySelector('footer.ft'), slot = fp.querySelector('[data-fp-foot]'); if (foot && slot) slot.appendChild(foot);
+    html.classList.add('is-fp-on');
+    var i = 0, lock = false;
+    var top = function (n) { var y = 0; for (var k = 0; k < n; k++) y += secs[k].offsetHeight; if (n === secs.length - 1) y = y - innerHeight + secs[n].offsetHeight; return y; };
+    var go = function (n) {
+      n = Math.max(0, Math.min(secs.length - 1, n)); if (n === i && n !== 0) return; i = n;
+      fp.style.transform = 'translate3d(0,' + (-top(n)) + 'px,0)';
+      secs.forEach(function (s, k) { s.classList.toggle('on', k === n); });
+      dots.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      html.classList.toggle('fp-at-foot', n === secs.length - 1);
+      html.classList.toggle('m-header-invert', n === secs.length - 1);
+      lock = true; setTimeout(function () { lock = false; }, 800);
+    };
+    addEventListener('wheel', function (e) { if (html.classList.contains('m-menu-open') || d.querySelector('[data-m-menu].is-open')) return; e.preventDefault(); if (lock || Math.abs(e.deltaY) < 8) return; go(i + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+    var y0 = null;
+    addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchend', function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(dy) > 40 && !lock) go(i + (dy < 0 ? 1 : -1)); });
+    addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'PageDown') go(i + 1); if (e.key === 'ArrowUp' || e.key === 'PageUp') go(i - 1); });
+    dots.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+    addEventListener('resize', function () { fp.style.transition = 'none'; fp.style.transform = 'translate3d(0,' + (-top(i)) + 'px,0)'; fp.offsetHeight; fp.style.transition = ''; });
+  });
+  /* 목록: 위 경로(SHOP › TOP)를 고른 카테고리로 */
+  d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.el-bar .ct'); var c = d.querySelector('[data-crumb]'); if (b && c) c.textContent = (b.getAttribute('data-cat') || 'ALL'); });
+  d.addEventListener('DOMContentLoaded', function () { var c = d.querySelector('[data-crumb]'); if (c && location.hash) c.textContent = location.hash.slice(1).toUpperCase(); });
+})();

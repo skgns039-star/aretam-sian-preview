@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>커서 효과 검토안 — Aaretam</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#F4F1EA;font-family:system-ui,sans-serif;color:#1A1A1A}
+.note{padding:14px 18px;font-size:13px;line-height:1.6;background:#fff;border-bottom:1px solid #ddd}
+.hero{position:relative;height:calc(100vh - 0px);min-height:520px;overflow:hidden;cursor:none;touch-action:pan-y}
+.hero img.base,.hero .rv img.base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 커서 자리만 보이는 위 겹(같은 사진 + 브랜드색 + 큰 로고) */
+.rv{position:absolute;inset:0;--x:-999px;--y:-999px;--r:190px;
+ -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 55%,transparent 100%);
+ mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 55%,transparent 100%)}
+.rv::before{content:"";position:absolute;inset:0;background:#FF623F;mix-blend-mode:color;z-index:1}
+.rv .word{position:absolute;z-index:2;left:50%;top:50%;width:78%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 30px rgba(0,0,0,.15))}
+/* 커서를 따라오는 빛 */
+.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:5;
+ background:radial-gradient(circle,rgba(255,236,210,.55) 0,rgba(255,200,160,.18) 35%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+.dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;pointer-events:none;z-index:6;opacity:0;transition:opacity .3s}
+.hero:hover~.glow,.hero:hover~.dot{opacity:1}
+.cap{position:absolute;left:24px;bottom:40px;color:#fff;z-index:3;font-size:13px}
+.below{padding:60px 24px;font-size:14px}
+@media (hover:none){.hero{cursor:auto}.glow,.dot{display:none}}
+@media (prefers-reduced-motion:reduce){.glow{display:none}}
+</style></head><body>
+<div class="note"><b>검토안 1 · 커서 빛 + 로고 비추기</b> — 첫 화면 사진은 그대로 두고, 마우스를 올린 자리만 원형으로 브랜드색(#FF623F)이 입혀지며 큰 Aaretam 글자가 보입니다. 마우스 주변에는 부드러운 빛이 따라옵니다. 휴대폰은 손가락이 닿은 자리만 보입니다. 영상 없이 코드(CSS 마스크)로 만들었고, 대표님 확인 뒤 홈에 넣습니다.</div>
+<section class="hero" id="h">
+ <img class="base" src="../media/hero_pc.jpg" alt="피루엣 벌룬 원피스를 입은 아이">
+ <div class="rv" id="rv"><img class="base" src="../media/hero_pc.jpg" alt=""><img class="word" src="../img/logo_wordmark_white.png" alt=""></div>
+ <p class="cap">마우스를 사진 위에서 움직여 보세요</p>
+</section>
+<div class="glow" id="g"></div><div class="dot" id="d"></div>
+<div class="below">아래는 일반 화면입니다(빛 효과는 첫 화면에서만).</div>
+<script>
+(function(){var h=document.getElementById('h'),rv=document.getElementById('rv'),g=document.getElementById('g'),d=document.getElementById('d');
+var tx=-999,ty=-999,x=-999,y=-999,gx=0,gy=0,mx=0,my=0;
+function set(e){var r=h.getBoundingClientRect();var p=e.touches?e.touches[0]:e;tx=p.clientX-r.left;ty=p.clientY-r.top;mx=p.clientX;my=p.clientY;if(x<-900){x=tx;y=ty;gx=mx;gy=my}}
+h.addEventListener('pointermove',set);h.addEventListener('touchmove',set,{passive:true});h.addEventListener('touchstart',set,{passive:true});
+h.addEventListener('pointerleave',function(){tx=ty=-999;x=y=-999});h.addEventListener('touchend',function(){tx=ty=-999;x=y=-999});
+(function loop(){if(tx>-900){x+=(tx-x)*.18;y+=(ty-y)*.18}else{x=y=-999}gx+=(mx-gx)*.12;gy+=(my-gy)*.12;
+rv.style.setProperty('--x',x+'px');rv.style.setProperty('--y',y+'px');g.style.transform='translate('+gx+'px,'+gy+'px)';d.style.transform='translate('+mx+'px,'+my+'px)';requestAnimationFrame(loop)})();})();
+</script></body></html>
