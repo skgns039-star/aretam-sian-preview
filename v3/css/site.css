@@ -344,3 +344,7 @@ html.fp-at-foot .hd-bar{background:var(--bg);color:var(--ink)}
 html.fp-at-foot .hd-logo .lg-w{display:none}html.fp-at-foot .hd-logo .lg-n{display:inline}
 .el-bar .crumb{display:block}
 html.fp-at-foot .hd .hd-logo .lg-w{display:none!important}html.fp-at-foot .hd .hd-logo .lg-n{display:inline!important}html.fp-at-foot .hd-bar,html.fp-at-foot .hd-bar a{color:var(--ink)!important}
+
+/* K261230-5039 ⑦ 목록 탭: 고른 탭이 굵어져도 폭이 그대로(굵은 글자 폭을 보이지 않게 미리 잡음) */
+.ct .bw{display:inline-grid}
+.ct .bw::after{content:attr(data-t);font-weight:500;height:0;overflow:hidden;visibility:hidden;pointer-events:none}

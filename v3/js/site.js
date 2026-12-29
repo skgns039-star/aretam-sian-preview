@@ -28,8 +28,15 @@
         var n = 0; items.forEach(function (it) { var ok = c === 'ALL' || it.getAttribute('data-cat') === c; it.classList.toggle('hide', !ok); if (ok) n++; });
         if (tot) tot.textContent = n;
       };
-      tabs.forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-cat'); history.replaceState(null, '', c === 'ALL' ? location.pathname : '#' + c); setCat(c); }); });
-      addEventListener('hashchange', function () { setCat(location.hash.slice(1)); });
+      // K261230-5039 ⑦: 탭을 누르면 목록·바닥글이 한 프레임에 바뀌어 화면이 튀던 것(n2j-mobile-check 1프레임 점프) → 0.15초 흐려졌다가 바뀌고 0.15초 나타남(자리 이동 없음, 사진 넘김과 같은 흐려짐)
+      var fadeEls = [grid, d.querySelector('[data-m-totop]'), d.querySelector('footer.ft')].filter(Boolean), fading = 0;
+      var fadeCat = function (c) {
+        clearTimeout(fading);
+        fadeEls.forEach(function (e) { e.style.transition = 'opacity .15s linear'; e.style.opacity = '0'; });
+        fading = setTimeout(function () { setCat(c); fadeEls.forEach(function (e) { e.style.opacity = '1'; }); }, 150);
+      };
+      tabs.forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-cat'); if (b.classList.contains('on')) return; history.replaceState(null, '', c === 'ALL' ? location.pathname : '#' + c); tabs.forEach(function (o) { o.classList.toggle('on', o === b); }); fadeCat(c); }); });
+      addEventListener('hashchange', function () { fadeCat(location.hash.slice(1)); });  // 서랍의 SHOP 하위 링크도 같은 흐려짐
       setCat(location.hash.slice(1));
       if (sort) sort.addEventListener('change', function () {
         var v = sort.value, a = order.slice();
