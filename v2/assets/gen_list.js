@@ -1,0 +1,2 @@
+/* 시안용 사진 목록: v2/assets_gen/out/ 에 실제로 들어온 파일 이름만 적는다(이미지 담당 README 21:2x, 시안용 AI 사진). 없는 파일은 그 칸을 숨긴다. */
+window.AARETAM_GEN=["hero_pc.jpg","hero_m.jpg","dress_cream_flat_front.jpg","dress_cream_flat_back.jpg","dress_cream_worn_front.jpg","dress_cream_worn_back.jpg","dress_wear_strawberry.jpg","dress_wear_strawberry_full_2x3.jpg","dress_wear_twirl.jpg","look_01.jpg","look_02.jpg","embroidery_close.jpg","hem_close.jpg","top_fabric_close.jpg","skirt_fabric_close.jpg","pants_block_flat.jpg","pants_block_close.jpg"];
