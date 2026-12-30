@@ -391,7 +391,9 @@ body.is-contact .ct-wrap{max-width:1040px;margin-left:auto;margin-right:auto}
 /* 1번: 머리글 MENU·LOGIN·CART → 아이콘(三·사람·가방, 서랍 열리면 ×). 선 굵기는 머리글 글자(200)처럼 가늘게 */
 .hd-ic{display:inline-flex;align-items:center;justify-content:center;line-height:0;font-size:0;padding:8px;margin:-8px}
 .hd-ic svg{display:block;width:28px;height:28px}
-.hd-menu.hd-ic{justify-self:start}.hd-menu.hd-ic .t-open{display:block}html.m-menu-open .hd-menu.hd-ic .t-open{display:none}html.m-menu-open .hd-menu.hd-ic .t-close{display:block}
+.hd-menu.hd-ic{justify-self:start;position:relative}
+.hd-menu.hd-ic .t-open,.hd-menu.hd-ic .t-close,html.m-menu-open .hd-menu.hd-ic .t-open,html.m-menu-open .hd-menu.hd-ic .t-close{display:block;transition:opacity .25s ease}
+.hd-menu.hd-ic .t-close{position:absolute;left:8px;top:8px;opacity:0}html.m-menu-open .hd-menu.hd-ic .t-open{opacity:0}html.m-menu-open .hd-menu.hd-ic .t-close{opacity:1} /* 三 ↔ × 부드럽게 바뀜(한 프레임에 바뀌면 휴대폰 시험이 점프로 잡음) */
 .hd-r{gap:18px}
 @media (max-width:1024px){.hd-ic svg{width:24px;height:24px}.hd-r{gap:14px}}
 @media (max-width:767px){.hd-ic svg{width:22px;height:22px}.hd-r{gap:10px}}
