@@ -30,7 +30,13 @@ html.sk-ready .fp-sec.on .fp-card{transform:scale(1) rotate(0deg);border-radius:
 .sk.play video{opacity:1}
 .sk.gone{opacity:0}
 .sk::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.35}
-.sk.css img{-webkit-mask-image:radial-gradient(circle at 50% 55%,transparent var(--r,0%),#000 calc(var(--r,0%) + 14%));mask-image:radial-gradient(circle at 50% 55%,transparent var(--r,0%),#000 calc(var(--r,0%) + 14%))}
+.sk.css img{-webkit-mask-image:radial-gradient(circle at 50% 55%,transparent var(--r,0%),#000 calc(var(--r,0%) + 14%))!important;mask-image:radial-gradient(circle at 50% 55%,transparent var(--r,0%),#000 calc(var(--r,0%) + 14%))!important}
 .sk .pc{display:block}.sk .m{display:none}
 @media (max-width:767px){.fp-card .pair{grid-template-columns:1fr}.fp-card .pair .pc{display:none}.sk .pc{display:none}.sk .m{display:block}html.sk-ready .fp-sec .fp-card{transform:scale(.92) rotate(-2deg);border-radius:20px}}
-@media (prefers-reduced-motion:reduce){.ld{display:none}.sk{display:none}html.sk-ready .fp-sec .fp-card{transform:none;border-radius:0;transition:none}html.ld-on .fp{filter:none}}
+/* K261230-ae26: 스케치가 화면을 다 못 덮는 띠 = 원본을 흑백으로, 영상과 함께 색이 돌아옴 · 두 칸 나눔 */
+.fp-card.skf>picture img,.fp-card.skf>img,.fp-card.skf .pair img{filter:grayscale(1) sepia(.18) contrast(1.06) brightness(1.04)}
+.fp-card.skf.skf-go>picture img,.fp-card.skf.skf-go>img,.fp-card.skf.skf-go .pair img{filter:none;transition:filter 1.8s ease-in}
+.fp-card.skf.skf-go.skf-fast>picture img,.fp-card.skf.skf-go.skf-fast>img,.fp-card.skf.skf-go.skf-fast .pair img{transition-duration:.8s}
+.sk.split>img,.sk.split>video{display:none!important}
+.sk .skh img{display:block!important;position:absolute;object-fit:cover;max-width:none}
+@media (prefers-reduced-motion:reduce){.ld{display:none}.sk{display:none}html.sk-ready .fp-sec .fp-card{transform:none;border-radius:0;transition:none}html.ld-on .fp{filter:none}.fp-card.skf img{filter:none!important}}
