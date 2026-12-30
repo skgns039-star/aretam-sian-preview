@@ -41,3 +41,21 @@ html.m-menu-open .fab{display:none}
 
 /* K261230-5039: 구매·CTA 버튼 위에 오면 비켜 줌(fab.js is-away) — 위치 계산은 그대로 두고 보이기만 끔 */
 .fab{transition:opacity .2s linear}.fab.is-away{opacity:0}.fab.is-away>*{pointer-events:none}
+
+/* K261230-cae2 대표님 12/30 12:24 "플로팅 버튼 두개 움직이도록 모션 구현해줘 너무 정적이야"
+   원인: 위 animation이 부르는 @keyframes fabFloat가 없어 멈춰 있었음 → 정의 추가.
+   두 버튼이 둥실 떠오르고(엇박자), 로고는 빛이 훑고 지나가며, 카톡은 말풍선이 통통 튀고 둘레에 물결이 퍼짐. translate·rotate 낱개 속성이라 hover 눌림(transform)과 안 겹침 */
+@keyframes fabFloat{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -5px;rotate:-1.2deg}50%{translate:0 -9px;rotate:0deg}75%{translate:0 -4px;rotate:1.2deg}}
+.fab-logo{overflow:hidden}
+.fab-logo::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);
+  animation:fabShine 4.2s ease-in-out 1.2s infinite}
+@keyframes fabShine{0%,55%{left:-60%}85%,100%{left:130%}}
+.fab-logo img{animation:fabLogoTilt 4.2s ease-in-out 1.2s infinite;transform-origin:50% 60%}
+@keyframes fabLogoTilt{0%,58%,100%{transform:scale(1)}68%{transform:scale(1.08) rotate(-3deg)}78%{transform:scale(1) rotate(2deg)}88%{transform:rotate(0)}}
+.fab-kakao::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 rgba(254,229,0,.75);
+  animation:fabRing 2.6s ease-out .9s infinite}
+@keyframes fabRing{0%{box-shadow:0 0 0 0 rgba(254,229,0,.75)}70%,100%{box-shadow:0 0 0 14px rgba(254,229,0,0)}}
+.fab-kakao .ic{animation:fabBubble 2.6s cubic-bezier(.34,1.56,.64,1) .9s infinite;transform-origin:50% 80%}
+@keyframes fabBubble{0%,40%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-4px) rotate(-12deg) scale(1.12)}60%{transform:translateY(0) rotate(9deg) scale(.96)}70%{transform:translateY(-2px) rotate(-5deg) scale(1.04)}80%{transform:translateY(0) rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.fab-logo::after,.fab-logo img,.fab-kakao::after,.fab-kakao .ic{animation:none!important}}
