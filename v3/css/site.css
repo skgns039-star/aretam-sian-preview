@@ -382,3 +382,7 @@ html.m-menu-open .drawer[data-m-menu]{transform:none}
 .ct-side a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:767px){.ct-wrap{grid-template-columns:1fr;gap:32px}.ct-f{grid-template-columns:1fr}}
 body.is-contact .ct-wrap{max-width:1040px;margin-left:auto;margin-right:auto}
+
+/* K261230-0f30b 휴대폰 바닥글: 링크가 두 줄로 꺾여 항목이 늘어 보이던 것 → 칸 폭을 글자 길이에 맞추고 줄바꿈 없앰(PC는 그대로) */
+@media (max-width:767px){.ft-top{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:10px}.ft-col a{white-space:nowrap}}
+@media (max-width:380px){.ft-top{column-gap:8px}.ft-col a{font-size:10px}}
