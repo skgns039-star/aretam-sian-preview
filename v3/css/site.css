@@ -348,3 +348,37 @@ html.fp-at-foot .hd .hd-logo .lg-w{display:none!important}html.fp-at-foot .hd .h
 /* K261230-5039 ⑦ 목록 탭: 고른 탭이 굵어져도 폭이 그대로(굵은 글자 폭을 보이지 않게 미리 잡음) */
 .ct .bw{display:inline-grid}
 .ct .bw::after{content:attr(data-t);font-weight:500;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+
+/* ===== K261230-0f30 고객 통화(12/30 13:31) 반영 ===== */
+/* ① MENU·CART 괄호 표시 없앰, CART 숫자 0 없앰, CART 옆 LOGIN 추가 */
+.hd-menu .t-open::before,.hd-cart::before,.hd-menu .t-open::after,.hd-cart::after{content:none}
+.hd-r{justify-self:end;display:flex;align-items:center;gap:.7em}
+.hd-login{font-size:40px;font-weight:200;letter-spacing:-.01em;line-height:1}
+@media (max-width:1024px){.hd-login{font-size:24px}}
+@media (max-width:767px){.hd-login{font-size:18px}.hd-r{gap:12px}}
+/* ② 메뉴 서랍은 MENU 아래(왼쪽)에서 열림 — 오른쪽(CART 아래)에서 열리던 것 */
+.drawer[data-m-menu]{left:0;right:auto;border-left:0;border-right:1px solid var(--line);transform:translateX(-24px)}
+html.m-menu-open .drawer[data-m-menu]{transform:none}
+/* ③ 영문 글자는 대문자로 통일(쇼핑 탭·서랍 하위·서랍 아래·바닥글·게시판 탭·버튼 글자) */
+.ct,.dr-sub a,.dr-foot,.ft-col a,.bd-tabs a,.sh-link,.btn,.crumb,.total,.sort,.st-k,.pd-cat,.tb-h button,.pd-opt dt,.faq-t{text-transform:uppercase}
+.dr-foot a{text-transform:none}.dr-foot a:not([href^="http"]){text-transform:uppercase}.ft-col a[href^="http"]{text-transform:none}
+@media (max-width:767px){.el-bar .cats{gap:12px}.ct{font-size:13px}}
+/* ④ 바닥글 정돈: 휴대폰도 PC처럼 RECOMMEND·SNS·HELP 한 줄, 왼쪽 정렬 · 사업자 정보 두 칸 정렬 */
+@media (max-width:767px){.ft-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.ft-brand{grid-column:1/-1}.ft-col a{font-size:var(--fs-xs);line-height:2.1}
+ .ft-biz{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.ft-biz span{display:contents}.ft-biz u{margin:0}}
+/* ⑤ 쇼핑 목록 사진 흰 바탕이 크림 바탕 위에 하얗게 튀던 것 → 사진 바탕을 크림으로 녹임 */
+.el-grid .item .thumb img{mix-blend-mode:multiply}
+.shop-empty{padding:72px var(--pad);text-align:center;font-family:var(--ffk);color:var(--sub);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+/* ⑥ 문의(Contact) 쪽 */
+.ct-wrap{display:grid;grid-template-columns:2fr 1fr;gap:48px;padding:0 var(--pad) var(--sec)}
+.ct-f{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.ct-f label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-s);letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+.ct-f input,.ct-f select,.ct-f textarea{height:46px;border:1px solid var(--line);background:transparent;padding:0 12px;font:300 var(--fs)/1.4 var(--ffk);color:var(--ink);text-transform:none}
+.ct-f textarea{height:auto;padding:12px}
+.ct-f .full{grid-column:1/-1}
+.ct-f .agree{flex-direction:row;align-items:center;gap:8px;text-transform:none;font-family:var(--ffk);color:var(--char)}
+.ct-f .agree input{height:auto}
+.ct-side p{font-family:var(--ffk);color:var(--char);margin-bottom:6px}.ct-side .st-k{margin-top:18px;font-family:var(--ff);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--sub)}
+.ct-side a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){.ct-wrap{grid-template-columns:1fr;gap:32px}.ct-f{grid-template-columns:1fr}}
+body.is-contact .ct-wrap{max-width:1040px;margin-left:auto;margin-right:auto}
