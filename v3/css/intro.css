@@ -24,7 +24,7 @@ html.sk-ready .fp-sec .fp-card{transform:scale(.9) rotate(-3deg);border-radius:2
 html.sk-ready .fp-sec.on .fp-card{transform:scale(1) rotate(0deg);border-radius:0}
 .fp-sec .hs-cap{z-index:4}
 /* 스케치 층 */
-.sk{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .45s ease}
+.sk{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .3s ease}
 .sk img,.sk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .sk video{opacity:0}
 .sk.play video{opacity:1}

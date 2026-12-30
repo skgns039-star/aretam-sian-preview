@@ -1,4 +1,4 @@
-/* K261230-457e·86b2 홈 인트로 — 로딩(uramabuta 실측 타이밍) + 쪽마다 스케치→원본 영상 + mimom식 카드 */
+/* K261230-457e·86b2·72d5 홈 인트로 — 로딩(uramabuta 실측 타이밍) + 쪽마다 스케치→원본 영상 + mimom식 카드 */
 (function () {
   var d = document, html = d.documentElement;
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +17,7 @@
       var v = k.querySelector('video'); if (v) { v.onplaying = v.ontimeupdate = v.onended = null; v.pause(); try { v.currentTime = 0; } catch (e) {} }
     };
     var finish = function (k, tok) { if (k._tok === tok) { k.dataset.st = 'gone'; k.classList.add('gone'); } };
-    var cssReveal = function (k, tok) { if (k._tok !== tok) return; k.classList.add('css'); var t0 = performance.now(), D = 1500; (function f(t) { if (k._tok !== tok) return; var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); k.style.setProperty('--r', (e * 110) + '%'); if (p < 1) requestAnimationFrame(f); else finish(k, tok); })(t0); };
+    var cssReveal = function (k, tok) { if (k._tok !== tok) return; k.classList.add('css'); var t0 = performance.now(), D = 800; (function f(t) { if (k._tok !== tok) return; var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); k.style.setProperty('--r', (e * 110) + '%'); if (p < 1) requestAnimationFrame(f); else finish(k, tok); })(t0); };
     var reveal = function (s) {
       var k = s && s.querySelector('.sk'); if (!k || (k.dataset.st && k.dataset.st !== 'idle')) return;
       k.dataset.st = 'play'; var tok = k._tok = (k._tok || 0) + 1;
@@ -29,11 +29,12 @@
       v.ontimeupdate = function () { if (v.duration && v.currentTime > v.duration - 0.12) { v.ontimeupdate = null; finish(k, tok); } };
       v.onended = function () { finish(k, tok); };
       try { v.currentTime = 0; } catch (e) {}
+      v.defaultPlaybackRate = v.playbackRate = 2; // K261230-72d5: 전환 4초 → 2초
       var p = v.play(); if (p && p.catch) p.catch(function () { if (k._tok !== tok) return; clearTimeout(k._fall); cssReveal(k, tok); });
     };
     var warm = function () { var i = secs.indexOf(cur()); [i, i + 1, i - 1].forEach(function (n) { var v = secs[n] && secs[n].querySelector('.sk video'); if (v && !v.getAttribute('src')) { v.src = srcOf(v); v.preload = 'auto'; } }); };
     var wasOn = secs.map(function (s) { return s.classList.contains('on'); });
-    var onEnter = function (s) { reset(s); warm(); if (!html.classList.contains('ld-done')) return; if (!HOVER) setTimeout(function () { if (s.classList.contains('on')) reveal(s); }, 500); };
+    var onEnter = function (s) { reset(s); warm(); if (!html.classList.contains('ld-done')) return; if (!HOVER) setTimeout(function () { if (s.classList.contains('on')) reveal(s); }, 150); };
     var onLeave = function (s) { setTimeout(function () { if (!s.classList.contains('on')) reset(s); }, 650); };
     if (RM) { secs.forEach(function (s) { var k = s.querySelector('.sk'); if (k) k.classList.add('gone'); }); }
     else {
