@@ -386,3 +386,20 @@ body.is-contact .ct-wrap{max-width:1040px;margin-left:auto;margin-right:auto}
 /* K261230-0f30b 휴대폰 바닥글: 링크가 두 줄로 꺾여 항목이 늘어 보이던 것 → 칸 폭을 글자 길이에 맞추고 줄바꿈 없앰(PC는 그대로) */
 @media (max-width:767px){.ft-top{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:10px}.ft-col a{white-space:nowrap}}
 @media (max-width:380px){.ft-top{column-gap:8px}.ft-col a{font-size:10px}}
+
+/* 고객 12/30 15:48 피드백(fb1930) ─ 홈·머리글·상세만 */
+/* 1번: 머리글 MENU·LOGIN·CART → 아이콘(三·사람·가방, 서랍 열리면 ×). 선 굵기는 머리글 글자(200)처럼 가늘게 */
+.hd-ic{display:inline-flex;align-items:center;justify-content:center;line-height:0;font-size:0;padding:8px;margin:-8px}
+.hd-ic svg{display:block;width:28px;height:28px}
+.hd-menu.hd-ic{justify-self:start}.hd-menu.hd-ic .t-open{display:block}html.m-menu-open .hd-menu.hd-ic .t-open{display:none}html.m-menu-open .hd-menu.hd-ic .t-close{display:block}
+.hd-r{gap:18px}
+@media (max-width:1024px){.hd-ic svg{width:24px;height:24px}.hd-r{gap:14px}}
+@media (max-width:767px){.hd-ic svg{width:22px;height:22px}.hd-r{gap:10px}}
+/* 2번: 가운데 로고 양옆 여백(로고와 아이콘 사이 빈 칸을 늘려 로고가 또렷하게) */
+.hd-logo{padding:0 56px}
+@media (max-width:767px){.hd-logo{padding:0 28px}}
+/* 3번: 첫 화면 SHOP NOW 박스 가운데 */
+.fp>.fp-sec:first-child .hs-cap{left:0;right:0;align-items:center}
+@media (max-width:767px){.fp>.fp-sec:first-child .hs-cap{bottom:176px}} /* 가운데로 옮기면 오른쪽 아래 플로팅 버튼과 겹쳐 플로팅이 숨던 것 → 휴대폰은 조금 위로 */
+/* 4번: 상품 상세(PC) 사진 왼쪽 · 구매 정보 오른쪽(휴대폰·태블릿은 위아래 그대로) */
+@media (min-width:1025px){.pd{grid-template-columns:minmax(0,1fr) 470px}.pd-gal{order:1}.pd-info{order:2}}

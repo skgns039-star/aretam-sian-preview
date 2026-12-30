@@ -5,11 +5,12 @@
  background:radial-gradient(circle,rgba(255,250,235,.95) 0,rgba(255,226,190,.6) 12%,rgba(255,170,120,.32) 32%,rgba(255,98,63,.12) 52%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;will-change:transform}
 .cl-glow::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 70%);filter:blur(4px)}
 .cl-layer.on .cl-glow{opacity:1}
-.cl-l{position:absolute;left:0;top:0;height:clamp(84px,11vw,150px);width:auto;opacity:0;will-change:transform,opacity;
- filter:drop-shadow(0 0 18px rgba(255,236,210,.55)) drop-shadow(0 2px 6px rgba(0,0,0,.18));
+/* 고객 12/30 15:48 0번: 따라다니는 글자 1/3 크기로(84~150px → 28~50px), 그림자도 같은 비율 */
+.cl-l{position:absolute;left:0;top:0;height:clamp(28px,3.67vw,50px);width:auto;opacity:0;will-change:transform,opacity;
+ filter:drop-shadow(0 0 6px rgba(255,236,210,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.18));
  animation:clIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes clIn{0%{opacity:0;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(.45) rotate(var(--r))}
  22%{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(1.06) rotate(var(--r))}
  34%{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-50%) scale(1) rotate(var(--r))}
- 100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 26px)) translate(-50%,-50%) scale(.96) rotate(var(--r))}}
+ 100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 9px)) translate(-50%,-50%) scale(.96) rotate(var(--r))}}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cl-layer{display:none}}
