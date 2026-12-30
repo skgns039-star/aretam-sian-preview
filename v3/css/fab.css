@@ -38,3 +38,6 @@ html.m-menu-open .fab{display:none}
 /* 홈 한 쪽씩 넘김: 쪽마다 왼쪽 아래 CTA 버튼만(6ad3 글자 뺌). 플로팅 2개(PC 위끝 124px·휴대폰 106px) 위로 올림(겹침 0) */
 .fp-sec .hs-cap{bottom:152px}
 @media (max-width:767px){.fp-sec .hs-cap{bottom:128px}}
+
+/* K261230-5039: 구매·CTA 버튼 위에 오면 비켜 줌(fab.js is-away) — 위치 계산은 그대로 두고 보이기만 끔 */
+.fab{transition:opacity .2s linear}.fab.is-away{opacity:0}.fab.is-away>*{pointer-events:none}
