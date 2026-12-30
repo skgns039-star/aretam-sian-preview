@@ -5,6 +5,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     var fab = document.querySelector('[data-fab]'); if (!fab) return;
     requestAnimationFrame(function () { fab.classList.add('is-in'); });
+    // K261230-cf55(대표님 12/30 12:53): 로고를 누르면 홈 이동 대신 이 쪽 맨 위로 부드럽게
+    var logo = fab.querySelector('.fab-logo');
+    if (logo) logo.addEventListener('click', function (e) {
+      e.preventDefault();
+      var dot0 = document.querySelector('.fp-dot'); if (document.documentElement.classList.contains('is-fp-on') && dot0) { dot0.click(); return; } // 홈: 한 쪽씩 넘김 → 첫 쪽으로
+      var L = window.Motion && Motion.lenis, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (L && L.scrollTo) L.scrollTo(0, { immediate: still }); else scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    });
     var items = [].slice.call(fab.querySelectorAll('.fab-i')), raf = 0;
     var hit = function (a, b) { return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; };
     var check = function () {
