@@ -26,7 +26,7 @@
         c = (c || 'ALL').toUpperCase(); if (!tabs.some(function (b) { return b.getAttribute('data-cat') === c; })) c = 'ALL';
         tabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === c); });
         var n = 0; items.forEach(function (it) { var ok = c === 'ALL' || it.getAttribute('data-cat') === c; it.classList.toggle('hide', !ok); if (ok) n++; });
-        if (tot) tot.textContent = n;
+        if (tot) { tot.textContent = n; tot.parentNode.style.visibility = n ? '' : 'hidden'; }  // K261230-3aa4: 0개 칸은 'TOTAL 0'을 띄우지 않음(자리는 그대로)
         var em = d.querySelector('[data-empty]'); if (em) em.hidden = n > 0;  // K261230-0f30: ACCESSORY 상품 0개일 때 준비 중 안내
       };
       // K261230-5039 ⑦: 탭을 누르면 목록·바닥글이 한 프레임에 바뀌어 화면이 튀던 것(n2j-mobile-check 1프레임 점프) → 0.15초 흐려졌다가 바뀌고 0.15초 나타남(자리 이동 없음, 사진 넘김과 같은 흐려짐)
