@@ -495,3 +495,4 @@ body.is-about .main{padding-top:calc(var(--hd) + 24px)}
 @media (max-width:767px){.ab2-t{font-size:20px}.ab2-b{font-size:min(calc(var(--fs) + 2px),calc((100vw - 24px) / 23))}} /* 393폭 16px 그대로, 그보다 좁은 휴대폰만 줄이 갈라지지 않게 줄임 */
 /* 고객 12/31 18:01: INFO 탭 고객 글 그대로(띄어쓰기·줄바꿈 유지), 글 크기·색·줄 간격은 기존 .tb-p p 그대로 */
 .tb-p .tb-pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tb-p .tb-pre+.tb-pre{margin-top:1.1em}
