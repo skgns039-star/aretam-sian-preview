@@ -361,7 +361,7 @@ html.fp-at-foot .hd .hd-logo .lg-w{display:none!important}html.fp-at-foot .hd .h
 html.m-menu-open .drawer[data-m-menu]{transform:none}
 /* ③ 영문 글자는 대문자로 통일(쇼핑 탭·서랍 하위·서랍 아래·바닥글·게시판 탭·버튼 글자) */
 .ct,.dr-sub a,.dr-foot,.ft-col a,.bd-tabs a,.sh-link,.btn,.crumb,.total,.sort,.st-k,.pd-cat,.tb-h button,.pd-opt dt,.faq-t{text-transform:uppercase}
-.dr-foot a{text-transform:none}.dr-foot a:not([href^="http"]){text-transform:uppercase}.ft-col a[href^="http"]{text-transform:none}
+.st-k.nc{text-transform:none}.dr-foot a{text-transform:none}.dr-foot a:not([href^="http"]){text-transform:uppercase}.ft-col a[href^="http"]{text-transform:none}
 @media (max-width:767px){.el-bar .cats{gap:12px}.ct{font-size:13px}}
 /* ④ 바닥글 정돈: 휴대폰도 PC처럼 RECOMMEND·SNS·HELP 한 줄, 왼쪽 정렬 · 사업자 정보 두 칸 정렬 */
 @media (max-width:767px){.ft-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.ft-brand{grid-column:1/-1}.ft-col a{font-size:var(--fs-xs);line-height:2.1}
