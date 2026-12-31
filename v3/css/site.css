@@ -433,10 +433,16 @@ body{font-weight:400}
 .is-lookbook .pg-t,.is-board .pg-t{text-transform:uppercase}
 /* 17번: 홈 어바웃 버튼 About Aaretam(어바웃 쪽 제목과 같게) */
 .btn.nc{text-transform:none}
-/* 5번: 어바웃 글 — 제목은 다른 쪽 제목(.pg-t)과 같은 크기, A RARE TIME · IN FOCUS. 는 대문자·작게·한 줄 */
-.ab-k{font-size:var(--fs-l);font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--ink);margin-bottom:24px}
-.ab-txt p{max-width:620px}
-.ab-txt .ab-end{margin:24px 0 0;font-weight:500;letter-spacing:.06em;color:var(--ink)}
+/* 5번: 어바웃 — 고객 13:42 참고(AVOVHOUSE) 배치: 넓은 사진 한 장 → 아래 작고 굵은 제목 왼쪽 정렬 → 짧은 본문, 장식 없음·넓은 여백 */
+body.is-about .main{padding-top:calc(var(--hd) + 24px)}
+.ab2{max-width:1280px;margin:0 auto;padding:0 var(--pad) calc(var(--sec) + 40px)}
+.ab2-img img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 32%}
+.ab2-txt{padding-top:44px}
+.ab2-t{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.ab2-k{margin-top:10px;font-size:var(--fs-s);font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--char)}
+.ab2-b{margin-top:48px;font-size:var(--fs);line-height:1.75;color:var(--char)}
+.ab2-end{margin-top:24px;font-size:var(--fs-s);font-weight:600;letter-spacing:.08em;color:var(--ink)}
+@media (max-width:767px){.ab2-img img{aspect-ratio:4/3}.ab2-txt{padding-top:32px}.ab2-t{font-size:18px}.ab2-b{margin-top:32px}}
 /* 11번: 상세 아래 YOU MAY ALSO LIKE 작게 + 함께 입기 좋은 아이템 */
 .rel .sh-t{font-size:var(--fs-l);font-weight:500;letter-spacing:.04em;line-height:1.3}
 .rel .sh-d{font-size:var(--fs)}
