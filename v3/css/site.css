@@ -461,3 +461,22 @@ body.is-about .main{padding-top:calc(var(--hd) + 24px)}
  .sort:not(:open)::picker(select){opacity:0}
  @starting-style{.sort:open::picker(select){opacity:0}}
 }
+
+/* K261231-cef6 고객 통화 12/31 14:37 */
+/* 메뉴 SEARCH 글자 = 다른 메뉴와 같게(PC 38 · 1024 이하 36 · 휴대폰 36, 자간 -.01em, K261231-1ce3 실측) */
+.dr-form input{font-size:38px;letter-spacing:-.01em}
+@media (max-width:1024px){.dr-form input{font-size:36px}}
+@media (max-width:767px){.dr-form input{font-size:36px}}
+/* 상세 사이즈 고르기: 고른 줄·마우스 올린 줄 = 브랜드 주황(#FF623F), 회색 없앰 */
+.sel{-webkit-tap-highlight-color:transparent;accent-color:var(--point);outline:0;border-radius:0}
+.sel:focus,.sel:focus-visible,.sel:active{outline:0;border-color:var(--point)}
+.sel option:checked{background:var(--point);color:#fff}
+@supports (appearance:base-select){
+ .sel,.sel::picker(select){appearance:base-select}
+ .sel{display:flex;align-items:center;gap:6px}
+ .sel:open{border-color:var(--point)}
+ .sel::picker(select){border:1px solid var(--point);border-radius:0;background:var(--bg);padding:4px 0;margin-top:4px}
+ .sel option{padding:10px 12px;font-family:inherit;font-weight:400;color:var(--ink);outline:0}
+ .sel option::checkmark{display:none}
+ .sel option:checked,.sel option:hover,.sel option:focus,.sel option:focus-visible{background:var(--point);color:#fff}
+}

@@ -59,3 +59,8 @@ html.m-menu-open .fab{display:none}
 .fab-kakao .ic{animation:fabBubble 2.6s cubic-bezier(.34,1.56,.64,1) .9s infinite;transform-origin:50% 80%}
 @keyframes fabBubble{0%,40%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-4px) rotate(-12deg) scale(1.12)}60%{transform:translateY(0) rotate(9deg) scale(.96)}70%{transform:translateY(-2px) rotate(-5deg) scale(1.04)}80%{transform:translateY(0) rotate(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.fab-logo::after,.fab-logo img,.fab-kakao::after,.fab-kakao .ic{animation:none!important}}
+
+/* K261231-cef6 고객 통화 12/31: 카톡 상담 → 작게 'CH'(로고 글씨 획으로 만든 글자, 카카오 노랑 바탕·갈색 글자) */
+.fab-kakao{height:36px;padding:0 13px;gap:0}
+.fab-kakao .fab-ch{display:block;height:15px;width:auto;position:relative}
+@media (max-width:767px){.fab-kakao{height:34px;padding:0 12px}.fab-kakao .fab-ch{height:14px}}
