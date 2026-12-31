@@ -499,3 +499,7 @@ body.is-about .main{padding-top:calc(var(--hd) + 24px)}
 /* 고객 12/31 18:05 "어바웃 이미지는 위에는 잘렸네요": 2:1·4:3 띠로 자르던 것(위 정원·하늘이 잘림) → 사진 전체를 원래 비율(1091×1441) 그대로, 자르기·늘이기 없음. PC는 화면 높이 안에 들어오게 높이를 정하고 가운데 정렬 */
 .ab2-img{text-align:center}.ab2-img img{display:inline-block;vertical-align:top;width:auto;max-width:100%;height:min(780px,calc(100vh - 120px));aspect-ratio:1091/1441;object-fit:contain;object-position:50% 50%}
 @media (max-width:767px){.ab2-img img{width:100%;height:auto;aspect-ratio:1091/1441}}
+/* 고객 12/31 19:02 INFO 수정안 "글씨 정렬": 줄마다 한 줄, ㆍ 줄은 같은 자리 시작·넘치면 글머리 뒤에 맞춰 이어짐, ㆍ 뒤 이어지는 줄도 글머리 뒤에 맞춤. 크기·색은 .tb-p p 그대로 */
+.tb-p .tb-pre>span{display:block}
+.tb-p .tb-bl{padding-left:1em;text-indent:-1em}
+.tb-p .tb-ind{padding-left:1em}
