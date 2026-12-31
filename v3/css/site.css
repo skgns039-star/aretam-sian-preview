@@ -487,3 +487,9 @@ body.is-about .main{padding-top:calc(var(--hd) + 24px)}
  .sel:not(:open)::picker(select){opacity:0}
  @starting-style{.sel:open::picker(select){opacity:0}}
 }
+
+/* 고객 12/31 16:04 어바웃 본문: 고객이 끊은 3줄 그대로, 줄마다 한 줄(아주 좁은 휴대폰에서만 줄이 갈라지지 않게 글자를 살짝 줄임) */
+.ab2-l{display:block;white-space:nowrap}
+/* 고객 12/31 16:10 "어바웃 전체적으로 … 살짝 +2업 크기로": 제목·A RARE TIME 줄·본문·WEAR 줄 각각 +2px(굵기 그대로) */
+.ab2-t{font-size:22px}.ab2-k{font-size:calc(var(--fs-s) + 2px)}.ab2-b{font-size:calc(var(--fs) + 2px)}.ab2-end{font-size:calc(var(--fs-s) + 2px)}
+@media (max-width:767px){.ab2-t{font-size:20px}.ab2-b{font-size:min(calc(var(--fs) + 2px),calc((100vw - 24px) / 23))}} /* 393폭 16px 그대로, 그보다 좁은 휴대폰만 줄이 갈라지지 않게 줄임 */
