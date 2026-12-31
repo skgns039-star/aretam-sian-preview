@@ -448,3 +448,10 @@ body{font-weight:400}
 .is-detail .pd-en,.is-detail .pd-cat,.is-detail .pd-opt,.is-detail .sel,.is-detail .tb-h button,.is-detail .item .price{font-weight:400}
 .is-detail .tb-h button.on{font-weight:600}
 .is-detail .blk h3{font-weight:600}
+/* 8번 보완: 색이 한 프레임에 바뀌면 휴대폰 시험이 점프로 잡음 → 0.2초 서서히(메뉴 아이콘과 같은 방식) */
+.sort[data-m-field]{transition:color .2s linear,border-color .2s linear!important}
+@supports (appearance:base-select){
+ .sort::picker(select){opacity:1;transition:opacity .2s linear,overlay .2s linear allow-discrete,display .2s linear allow-discrete}
+ .sort:not(:open)::picker(select){opacity:0}
+ @starting-style{.sort:open::picker(select){opacity:0}}
+}
